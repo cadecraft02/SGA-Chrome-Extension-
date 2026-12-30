@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Galactic Web",
+  "version": "1.0.6",
+  "description": "Shows web pages in the Standard Galactic Alphabet. Turn it on or off and pick a font from the toolbar.",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Galactic Web", "default_popup": "popup.html", "default_icon": { "16": "icons/16.png", "48": "icons/48.png" } },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["font.js", "content.js"], "all_frames": true, "run_at": "document_idle" }
+  ]
+}
